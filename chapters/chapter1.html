@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 1: Fundamentals of Testing — CTFL Prep</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-active="ch1">
+<main class="container">
+  <h1>Chapter 1: Fundamentals of Testing</h1>
+  <p class="quiz-meta">Original study notes covering ISTQB&reg; CTFL v4.0.1 syllabus topics.</p>
+
+  <div class="card">
+    <h2>1.1 What Is Testing and Why Is It Necessary?</h2>
+    <p>
+      Software testing is the disciplined process of evaluating a component or system, and the artifacts that
+      describe it, in order to determine whether it behaves as intended and to uncover defects before they reach
+      users. Testing is not a single activity performed only at the keyboard while running a program; it spans
+      static work such as reviewing a requirements document, and dynamic work such as executing code and observing
+      its behavior. Both static and dynamic activities contribute evidence about the quality of a product.
+    </p>
+    <p>
+      Software plays a part in almost every aspect of modern life, from financial transactions and medical devices
+      to transportation and communication. When software fails, the consequences can range from a minor
+      inconvenience to significant financial loss, reputational damage, or even danger to human life. Testing exists
+      to manage this risk: it gives project stakeholders objective information about the condition of a product so
+      that informed decisions can be made about whether, and when, to release it.
+    </p>
+    <p>
+      It is useful to distinguish between an <strong>error</strong> (a human mistake that produces an incorrect
+      result), a <strong>defect</strong> (a flaw in a work product, such as a line of code or a requirement, that
+      results from an error), and a <strong>failure</strong> (an observable deviation from expected behavior that
+      occurs when a defect is executed). Testing is largely concerned with detecting failures so that the
+      underlying defects can be traced and corrected, and with reviewing work products early enough to catch errors
+      and defects before they ever become failures in a running system.
+    </p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Defect</em> — an imperfection in a work product that
+      can cause it to fail to perform its intended function.</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Failure</em> — an event in which a component or system
+      does not perform as expected, typically caused by one or more underlying defects.</div>
+  </div>
+
+  <div class="card">
+    <h2>1.2 Typical Test Objectives</h2>
+    <p>
+      Testing is performed for many different reasons depending on the context, the lifecycle stage, and the level
+      of testing involved. Common objectives include:
+    </p>
+    <ul>
+      <li><strong>Evaluating work products</strong> such as requirements, designs, user stories, and code to check
+        that they meet specified needs.</li>
+      <li><strong>Verifying that all specified requirements have been fulfilled</strong>, giving confidence that the
+        system does what it was built to do.</li>
+      <li><strong>Validating that the system is complete and will work as the end users and other stakeholders
+        expect</strong> in realistic conditions.</li>
+      <li><strong>Building confidence in the quality</strong> of the component or system before it is released or
+        handed over to the next stage.</li>
+      <li><strong>Finding defects and failures</strong> so that they can be fixed, reducing the risk of problems
+        occurring in production.</li>
+      <li><strong>Providing sufficient information</strong> to stakeholders so they can make informed release and
+        risk-mitigation decisions.</li>
+      <li><strong>Reducing the risk of inadequate software quality</strong>, such as unacceptable performance,
+        security weaknesses, or usability problems.</li>
+      <li><strong>Complying with contractual, legal, or regulatory requirements or standards</strong>, which is
+        especially important in regulated domains such as healthcare, finance, or aviation.</li>
+    </ul>
+    <p>
+      These objectives can vary between test levels: component testing is often focused on finding defects quickly
+      and cheaply, while acceptance testing is often focused on building confidence that the system is ready for
+      real-world use. A good tester keeps the relevant objective in mind when designing and prioritizing tests,
+      since it shapes what "good testing" looks like in a given situation.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1.3 Testing vs. Debugging</h2>
+    <p>
+      Although closely related, testing and debugging are distinct activities with different goals and are usually
+      performed by different roles.
+    </p>
+    <ul>
+      <li><strong>Testing</strong> is the activity of designing and executing checks (dynamic testing) or
+        reviewing artifacts (static testing) to reveal failures and gather information about quality. Its output is
+        typically a defect report describing what went wrong, under what conditions, and how to reproduce it.</li>
+      <li><strong>Debugging</strong> is the development activity of taking that failure, locating the specific
+        cause (the defect) in the code or design, analyzing it, and implementing and verifying a fix. Debugging is
+        usually performed by developers, whereas testing is usually driven by testers, although in practice the two
+        groups collaborate closely.</li>
+    </ul>
+    <p>
+      A simple way to remember the distinction: testing asks "does something go wrong, and under what
+      circumstances?" while debugging asks "exactly where in the code is the root cause, and how do I fix it?"
+      Confirmation of a fix (re-running the originally failing test) and checking that the fix did not break
+      anything else (regression testing) are themselves testing activities that happen after debugging has taken
+      place.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>1.4 The Seven Testing Principles</h2>
+    <p>
+      Over decades of practice, the testing community has distilled several general principles, or heuristics,
+      that help explain why testing behaves the way it does and how to approach it sensibly. These are not strict
+      laws of nature but widely observed patterns.
+    </p>
+    <ul>
+      <li><strong>1. Testing shows the presence of defects, not their absence.</strong> Running tests that find no
+        defects does not prove the software is defect-free; it only reduces the probability of undiscovered
+        defects remaining in the untested areas or conditions.</li>
+      <li><strong>2. Exhaustive testing is impossible.</strong> Except in trivial cases, it is not feasible to test
+        every possible input, combination, and path through a system. Instead, testers use risk analysis, priorities,
+        and techniques to decide where to focus limited time and resources.</li>
+      <li><strong>3. Early testing saves time and money.</strong> Defects found and removed early in the lifecycle,
+        for example through a requirements review, are typically much cheaper and quicker to fix than defects found
+        after the system has gone live. Static testing activities should therefore start as soon as relevant
+        artifacts exist.</li>
+      <li><strong>4. Defects cluster together.</strong> In most systems, a relatively small number of modules or
+        components contain the majority of the defects discovered, or are responsible for the majority of
+        operational failures. Recognizing these "hot spots" through historical data helps focus testing effort.</li>
+      <li><strong>5. Beware of the pesticide paradox.</strong> If the exact same set of tests is repeated over and
+        over, it eventually stops finding new defects, much as pests build up resistance to a repeatedly used
+        pesticide. Test cases and data need to be regularly reviewed, varied, and extended to remain effective.</li>
+      <li><strong>6. Testing is context dependent.</strong> There is no single "correct" way to test; the amount,
+        types, and rigor of testing should depend on factors such as the application domain, the level of risk,
+        regulatory requirements, and the development approach being used.</li>
+      <li><strong>7. Absence-of-errors is a fallacy.</strong> Even if testing finds very few or no defects, the
+        software can still be unusable or a commercial failure if it does not fulfill users' actual needs and
+        expectations. Verification (building the product right) must be paired with validation (building the right
+        product).</li>
+    </ul>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Pesticide paradox</em> — the phenomenon whereby
+      repeatedly running the same set of tests stops revealing new defects over time.</div>
+  </div>
+
+  <div class="card">
+    <h2>1.5 The Fundamental Test Process</h2>
+    <p>
+      Rather than being a single unstructured task, good testing follows a recognizable process made up of
+      coordinated activities. These activities often overlap or happen iteratively rather than strictly in sequence,
+      especially in agile contexts, but conceptually they can be described as follows:
+    </p>
+    <table>
+      <thead>
+        <tr><th>Activity</th><th>Purpose</th><th>Typical Outputs</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Test planning</td><td>Define objectives, scope, approach, entry/exit criteria, and estimate
+          resources and schedule.</td><td>Test plan</td></tr>
+        <tr><td>Test monitoring &amp; control</td><td>Continuously compare actual progress against the plan and
+          take corrective action when needed.</td><td>Test progress/status reports</td></tr>
+        <tr><td>Test analysis</td><td>Analyze the test basis to determine what to test, expressed as test
+          conditions.</td><td>Test conditions, defect reports on the basis itself</td></tr>
+        <tr><td>Test design</td><td>Turn conditions into concrete test cases and identify necessary test
+          data and environment needs.</td><td>Test cases, test data requirements</td></tr>
+        <tr><td>Test implementation</td><td>Organize test cases into test procedures/scripts, prepare test data
+          and environments, build a test execution schedule.</td><td>Test procedures, test suites, ready
+          environment</td></tr>
+        <tr><td>Test execution</td><td>Run the test procedures, compare actual vs. expected results, log
+          incidents for discrepancies.</td><td>Test logs, defect/incident reports</td></tr>
+        <tr><td>Test completion</td><td>Consolidate and report results once a test phase or project finishes, and
+          archive reusable artifacts and lessons learned.</td><td>Test summary report, archived test ware</td></tr>
+      </tbody>
+    </table>
+    <p>
+      In practice these activities are rarely strictly linear. In agile or iterative projects, for example, test
+      analysis and design for a user story might occur while the previous story is still in execution, and
+      monitoring and control happen continuously throughout. What matters more than the exact sequence is that all
+      of these concerns are addressed somewhere in the project's way of working.
+    </p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Test basis</em> — the body of knowledge used as the
+      source for deriving test conditions and test cases, such as requirements, user stories, or design
+      documents.</div>
+  </div>
+
+  <div class="card">
+    <h2>1.6 The Psychology of Testing</h2>
+    <p>
+      Human psychology plays a significant role in how effectively testing is performed. People who build a
+      solution naturally tend to focus on making it work, which can create blind spots about ways it might fail.
+      Testers benefit from cultivating a different, complementary mindset: a curious, critical, and
+      quality-oriented attitude that actively looks for problems rather than confirming that things work.
+    </p>
+    <p>
+      This does not mean testers should be destructive or adversarial toward developers; rather, the goal is
+      constructive skepticism in service of the shared objective of delivering a quality product. Framing defect
+      reports objectively, focusing on the product rather than the person who wrote the code, and communicating
+      calmly and factually all help maintain healthy working relationships between testers and developers.
+    </p>
+    <p>
+      <strong>Independence</strong> in testing refers to the degree of separation between the person testing and
+      the person who developed the item under test. Several levels of independence are commonly recognized,
+      ranging from the lowest (developers testing their own code) through testers from within the same team or
+      organization, to independent specialist teams, and finally fully independent external test organizations.
+      Greater independence tends to help testers notice different kinds of defects and avoid confirmation bias, but
+      it is not a substitute for developers performing their own component-level testing; different levels of
+      independence provide different, complementary benefits, and excessive independence can also introduce
+      downsides such as loss of context or slower feedback loops.
+    </p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Independence of testing</em> — the degree to which
+      the person performing a test is separated from the person who produced the work product being tested.</div>
+  </div>
+
+  <div class="card">
+    <h2>1.7 Code of Ethics for Testers</h2>
+    <p>
+      Because testers often have access to sensitive information and considerable influence over release decisions,
+      acting ethically is an important professional responsibility. While different organizations phrase this
+      differently, reasonable general principles for testers include:
+    </p>
+    <ul>
+      <li><strong>Public interest:</strong> Testers should act in a manner consistent with the public's health,
+        safety, and welfare, particularly in domains where software failures can cause real harm.</li>
+      <li><strong>Honesty and integrity:</strong> Testers should report findings accurately and completely, without
+        exaggerating or hiding results to please stakeholders or meet deadlines.</li>
+      <li><strong>Confidentiality:</strong> Information encountered while testing, including proprietary data and
+        personal information, should be protected and not disclosed inappropriately.</li>
+      <li><strong>Competence and continuous improvement:</strong> Testers should maintain and improve their
+        professional skills, and should not take on work beyond their competence without appropriate support or
+        disclosure.</li>
+      <li><strong>Objectivity:</strong> Testers should strive to be fair and unbiased in their assessments,
+        reporting both positive and negative findings about a product.</li>
+      <li><strong>Relationship with colleagues:</strong> Testers should support colleagues' professional
+        development, give credit for others' work, and avoid undermining colleagues to advance personally.</li>
+    </ul>
+    <p>
+      Applying these principles in daily work might mean refusing to suppress a known serious defect under schedule
+      pressure, declining to discuss confidential client data outside of appropriate channels, or being transparent
+      about the limitations of the testing that has been performed so that stakeholders can make properly informed
+      decisions.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Chapter 1 Quiz</h2>
+    <div id="quiz-root"></div>
+  </div>
+</main>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/quiz-engine.js"></script>
+<script src="../assets/data/chapters/ch1.js"></script>
+<script>
+  CtflQuizEngine.renderQuiz(document.getElementById("quiz-root"), window.CTFL_CH1_QUIZ, { kind: "quiz", storageId: "ch1" });
+</script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

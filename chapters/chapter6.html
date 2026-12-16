@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 6: Test Tools — CTFL Prep</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-active="ch6">
+<main class="container">
+  <h1>Chapter 6: Test Tools</h1>
+  <p class="quiz-meta">Original study notes covering ISTQB&reg; CTFL v4.0.1 syllabus topics.</p>
+
+  <div class="card">
+    <h2>6.1 Categories of Test Tool Support</h2>
+    <p>Modern testing is rarely done with a single tool; instead, teams assemble a toolchain, where different
+    tools support different activities across the test process. Understanding the main categories helps a
+    tester reason about what kind of support is missing on a given project, and what kind of tool would address
+    that gap, rather than reaching for "an automation tool" as a catch-all answer to every problem.</p>
+    <table>
+      <thead><tr><th>Tool category</th><th>Primary purpose</th><th>Typical example use</th></tr></thead>
+      <tbody>
+        <tr><td>Test management tools</td><td>Plan, track, and report on testing; maintain traceability between
+        requirements, test cases, and defects</td><td>Recording which test cases exist, who owns them, and
+        their pass/fail history across builds</td></tr>
+        <tr><td>Static analysis tools</td><td>Examine code or models without executing them, to find structural
+        problems, standards violations, or likely defects early</td><td>Flagging unreachable code, unused
+        variables, or overly complex functions during a commit</td></tr>
+        <tr><td>Test design tools</td><td>Help derive test conditions and test cases from a test basis, for
+        example from models or requirements</td><td>Generating boundary values automatically from a documented
+        input range</td></tr>
+        <tr><td>Test data preparation tools</td><td>Create, extract, mask, or synthesize data to use as test
+        input</td><td>Producing a realistic but anonymized copy of production data for a staging environment</td></tr>
+        <tr><td>Test execution tools (automation)</td><td>Run test scripts against the system under test and
+        compare actual versus expected results automatically</td><td>Running a suite of browser-based
+        regression checks every night</td></tr>
+        <tr><td>Performance/monitoring tools</td><td>Generate load, measure response times and resource usage,
+        or observe a running system's health</td><td>Simulating thousands of concurrent users against an
+        API to find the point where response time degrades</td></tr>
+        <tr><td>CI/CD and build tools</td><td>Automatically build the software and trigger test execution on
+        each change, providing fast feedback</td><td>A pipeline that compiles, deploys to a test environment,
+        and runs the automated regression suite on every pull request</td></tr>
+      </tbody>
+    </table>
+    <p>Some categories support activities more closely associated with developers (such as static analysis and
+    build/CI tooling), while others are more visibly "owned" by testers (test management, test execution,
+    test data preparation) — but in a well-functioning team, these tools and the information they produce are
+    shared across roles, not siloed.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Test execution tool</em> — a tool that runs test
+    cases (often previously scripted or recorded) against the system under test and reports the outcome.</div>
+  </div>
+
+  <div class="card">
+    <h2>6.2 Benefits and Risks of Test Automation</h2>
+    <p>Test automation refers to using tools to perform testing activities — most commonly test execution,
+    but also activities like test data generation or static analysis — with reduced manual effort.
+    Automation can be extremely valuable, but it is not a universal substitute for human testing, and
+    organizations that treat it that way tend to be disappointed.</p>
+    <p><strong>Benefits commonly attributed to test automation</strong> include:</p>
+    <ul>
+      <li><strong>Repeatability</strong> — the exact same steps are performed the same way every time, removing
+      the inconsistency that creeps into manual repetition of a long test script.</li>
+      <li><strong>Speed</strong> — large regression suites that would take days manually can often run in
+      minutes or hours unattended, which is especially valuable for frequent releases or CI pipelines.</li>
+      <li><strong>Objectivity</strong> — automated checks compare actual results to expected results according
+      to fixed rules, free of the human tendency to "eyeball it and assume it's probably fine."</li>
+      <li>Freeing skilled testers from repetitive regression checking so they can spend more time on
+      exploratory testing, usability concerns, and analysis of genuinely new risk areas.</li>
+    </ul>
+    <p><strong>Risks and limitations commonly associated with test automation</strong> include:</p>
+    <ul>
+      <li><strong>Unrealistic expectations</strong> — stakeholders may assume automation will find all defects,
+      replace testers entirely, or require no further investment once built; none of these are generally true.</li>
+      <li><strong>Maintenance cost</strong> — as the application's UI, APIs, or business logic evolve, automated
+      scripts can break or become outdated, and someone must keep them in sync with the product; neglected
+      suites quickly become unreliable ("flaky") or simply stop being trusted.</li>
+      <li><strong>False sense of security</strong> — a green automated test suite only proves that the specific
+      scenarios it checks still behave as expected; it says nothing about scenarios nobody thought to automate,
+      and teams can mistakenly treat "all automated tests pass" as equivalent to "the product has no problems."</li>
+      <li>Automation is generally poorly suited to areas that require human judgment, such as assessing visual
+      design, usability, or genuinely new/unscripted exploratory testing.</li>
+    </ul>
+    <div class="chapter-term"><strong>Key term:</strong> <em>False sense of security</em> — the mistaken belief
+    that passing automated tests guarantees overall product quality, when in fact they only confirm the specific
+    scenarios that were automated.</div>
+  </div>
+
+  <div class="card">
+    <h2>6.3 Selecting and Introducing Tools Effectively</h2>
+    <p>Introducing a new tool — whether a test management system, an automation framework, or a performance
+    testing suite — into an organization is itself a project with its own risks, and it benefits from the same
+    disciplined thinking applied to any other change. A few practices make tool adoption far more likely to
+    succeed:</p>
+    <ul>
+      <li><strong>Run a pilot project or proof-of-concept (POC)</strong> on a small, representative slice of
+      real work before committing organization-wide. This surfaces integration issues, licensing or
+      infrastructure constraints, and skill gaps while the cost of changing course is still low.</li>
+      <li><strong>Evaluate return on investment (ROI) realistically</strong>, accounting not only for license
+      or infrastructure cost but also for the ongoing cost of script maintenance, environment upkeep, and
+      training — automation that is expensive to maintain can end up costing more than the manual effort it
+      replaced if adopted carelessly.</li>
+      <li><strong>Assess fit with the existing technical environment</strong> — does the tool support the
+      application's technology stack, integrate with the existing CI pipeline and defect tracker, and fit the
+      team's working practices (for example, a tool built around heavyweight formal sign-offs may be a poor fit
+      for a fast-moving agile team, and vice versa)?</li>
+      <li><strong>Invest in training and gradual rollout</strong> — a powerful tool used by untrained staff
+      often yields poor, inconsistent results; budgeting time for the team to genuinely learn the tool, and
+      rolling it out to one team or project before a full-scale rollout, reduces disruption and builds
+      internal expertise that can support later adopters.</li>
+      <li><strong>Define clear success criteria up front</strong> (for example, target reduction in regression
+      cycle time, or target automated coverage of critical user journeys) so that, after the pilot, the
+      organization can make an evidence-based decision rather than an anecdotal one about whether to continue.</li>
+    </ul>
+    <p>In short, tool adoption succeeds when it is treated as a deliberate, evaluated change with a defined
+    scope, a realistic cost picture, and room to learn — not as a one-time purchase expected to solve testing
+    challenges on its own.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Proof-of-concept (POC)</em> — a small-scale trial of
+    a tool against representative, real project conditions, used to validate feasibility and fit before a wider
+    rollout decision is made.</div>
+  </div>
+
+  <div class="card">
+    <h2>Chapter 6 Quiz</h2>
+    <div id="quiz-root"></div>
+  </div>
+</main>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/quiz-engine.js"></script>
+<script src="../assets/data/chapters/ch6.js"></script>
+<script>
+  CtflQuizEngine.renderQuiz(document.getElementById("quiz-root"), window.CTFL_CH6_QUIZ, { kind: "quiz", storageId: "ch6" });
+</script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

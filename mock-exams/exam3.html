@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Exam 3 — CTFL Prep</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-active="exam3">
+<main class="container">
+  <h1>Mock Exam 3</h1>
+  <div class="card">
+    <p>40 questions &middot; 65 minutes &middot; 65% pass mark (26/40). Simulates the real CTFL exam format. Once you start the timer below, answer every question and click Submit Exam before time runs out (it will auto-submit at 0:00).</p>
+    <p><strong>Tip:</strong> Find a quiet 65-minute block and treat this like the real thing — no notes, no pausing.</p>
+  </div>
+  <div class="card">
+    <div id="exam-root"></div>
+  </div>
+</main>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/quiz-engine.js"></script>
+<script src="../assets/data/mock-exams/exam3.js"></script>
+<script>
+  CtflQuizEngine.renderQuiz(document.getElementById("exam-root"), window.CTFL_EXAM3, { kind: "exam", storageId: "exam3" });
+</script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>
