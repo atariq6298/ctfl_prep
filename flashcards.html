@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcards — CTFL Prep</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-base="./" data-active="flashcards">
+<main class="container">
+  <h1>Flashcards</h1>
+  <div class="card">
+    <div id="flashcard-controls"></div>
+    <div class="flashcard-progress" id="flashcard-progress"></div>
+    <div class="flashcard-stage">
+      <div class="flashcard" id="flashcard">
+        <span class="flashcard-face-label" id="flashcard-label">Front</span>
+        <div id="flashcard-text"></div>
+      </div>
+    </div>
+    <div class="flashcard-actions">
+      <button class="btn btn-secondary" id="btn-unknown">Still learning</button>
+      <button class="btn" id="btn-known">I knew it</button>
+    </div>
+  </div>
+</main>
+<script src="assets/js/storage.js"></script>
+<script src="assets/data/flashcards.js"></script>
+<script>
+  (function () {
+    const allCards = window.CTFL_FLASHCARDS || [];
+
+    let deck = [];
+    let index = 0;
+    let flipped = false;
+    let chapterFilter = "all";
+    let unknownOnly = false;
+
+    const controlsEl = document.getElementById("flashcard-controls");
+    const progressEl = document.getElementById("flashcard-progress");
+    const cardEl = document.getElementById("flashcard");
+    const labelEl = document.getElementById("flashcard-label");
+    const textEl = document.getElementById("flashcard-text");
+    const btnKnown = document.getElementById("btn-known");
+    const btnUnknown = document.getElementById("btn-unknown");
+
+    // --- build controls: chapter select, shuffle button, unknown-only toggle ---
+    const chapterSelect = document.createElement("select");
+    ["all", "ch1", "ch2", "ch3", "ch4", "ch5", "ch6"].forEach((c) => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c === "all" ? "All chapters" : c;
+      chapterSelect.appendChild(opt);
+    });
+    chapterSelect.addEventListener("change", () => {
+      chapterFilter = chapterSelect.value;
+      buildDeck();
+    });
+
+    const shuffleBtn = document.createElement("button");
+    shuffleBtn.type = "button";
+    shuffleBtn.className = "btn btn-secondary";
+    shuffleBtn.textContent = "Shuffle";
+    shuffleBtn.addEventListener("click", () => {
+      shuffle(deck);
+      index = 0;
+      flipped = false;
+      render();
+    });
+
+    const unknownToggle = document.createElement("button");
+    unknownToggle.type = "button";
+    unknownToggle.className = "btn btn-secondary";
+    unknownToggle.textContent = "Review only unknown cards";
+    unknownToggle.addEventListener("click", () => {
+      unknownOnly = !unknownOnly;
+      unknownToggle.classList.toggle("active", unknownOnly);
+      buildDeck();
+    });
+
+    controlsEl.appendChild(chapterSelect);
+    controlsEl.appendChild(shuffleBtn);
+    controlsEl.appendChild(unknownToggle);
+
+    function shuffle(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function buildDeck() {
+      deck = allCards.filter((c) => {
+        const matchesChapter = chapterFilter === "all" || c.chapter === chapterFilter;
+        if (!matchesChapter) return false;
+        if (unknownOnly) {
+          const status = window.CtflStorage ? window.CtflStorage.getFlashcardStatus(c.id) : null;
+          return status === "unknown";
+        }
+        return true;
+      });
+      index = 0;
+      flipped = false;
+      render();
+    }
+
+    function render() {
+      if (deck.length === 0) {
+        progressEl.textContent = "No cards match the current filters.";
+        labelEl.textContent = "";
+        textEl.textContent = unknownOnly
+          ? "No cards are currently marked 'Still learning'."
+          : "No flashcards available for this chapter.";
+        btnKnown.disabled = true;
+        btnUnknown.disabled = true;
+        return;
+      }
+
+      btnKnown.disabled = false;
+      btnUnknown.disabled = false;
+
+      if (index >= deck.length) {
+        progressEl.textContent = "Deck complete!";
+        labelEl.textContent = "";
+        textEl.textContent = "You've gone through all the cards in this deck. Shuffle or change filters to keep studying.";
+        return;
+      }
+
+      const card = deck[index];
+      progressEl.textContent = "Card " + (index + 1) + " of " + deck.length;
+      labelEl.textContent = flipped ? "Back" : "Front";
+      textEl.textContent = flipped ? card.back : card.front;
+    }
+
+    cardEl.addEventListener("click", () => {
+      if (deck.length === 0 || index >= deck.length) return;
+      flipped = !flipped;
+      render();
+    });
+
+    function advance(status) {
+      if (deck.length === 0 || index >= deck.length) return;
+      const card = deck[index];
+      if (window.CtflStorage) {
+        window.CtflStorage.setFlashcardStatus(card.id, status);
+      }
+      index += 1;
+      flipped = false;
+      render();
+    }
+
+    btnKnown.addEventListener("click", () => advance("known"));
+    btnUnknown.addEventListener("click", () => advance("unknown"));
+
+    buildDeck();
+  })();
+</script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

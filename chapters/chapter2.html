@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 2: Testing Throughout the SDLC — CTFL Prep</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-active="ch2">
+<main class="container">
+  <h1>Chapter 2: Testing Throughout the SDLC</h1>
+  <p class="quiz-meta">Original study notes covering ISTQB&reg; CTFL v4.0.1 syllabus topics.</p>
+
+  <div class="card">
+    <h2>2.1 Testing and Software Development Models</h2>
+    <p>
+      How testing is organized within a project depends heavily on the software development lifecycle (SDLC) model
+      in use. Whatever the model, good practice is for testing to be fully integrated with development rather than
+      treated as an afterthought: for each development activity there should be a corresponding testing activity,
+      each test level should have objectives specific to that level, and test analysis and design should begin as
+      soon as the relevant artifact (such as a requirement or user story) is available, even if execution happens
+      later.
+    </p>
+    <ul>
+      <li><strong>Sequential (waterfall-style) models</strong> move through distinct phases — requirements, design,
+        implementation, testing, deployment — largely one after another. Testing is often concentrated near the
+        end of the project, which increases the risk that defects introduced early (for example, in requirements)
+        are discovered very late, when they are expensive to fix. Even here, static testing of early documents can
+        and should start immediately, rather than waiting for code to exist.</li>
+      <li><strong>Iterative models</strong> build the software through a series of repeated cycles, each refining
+        and improving a working version of the product, allowing earlier feedback than a purely sequential
+        approach.</li>
+      <li><strong>Incremental models</strong> divide the system into pieces (increments) that are each specified,
+        built, integrated, and tested as a growing subset of the final system, so that functionality becomes
+        progressively available.</li>
+      <li><strong>Agile approaches</strong> (such as Scrum or Kanban-based ways of working) typically combine
+        iterative and incremental delivery with short cycles (sprints/iterations), close collaboration between
+        testers, developers, and business representatives, frequent working software, and testing activities that
+        happen continuously rather than as a separate late-stage phase.</li>
+    </ul>
+    <p>
+      In iterative, incremental, and agile models, testing tends to be spread more evenly across the project, which
+      generally helps surface defects earlier. However, these models can introduce their own risks, such as
+      incomplete regression test coverage if automation does not keep pace with rapidly changing code, or pressure
+      to skip non-functional testing within very short iterations. Whatever the model, a disciplined test approach
+      should define how these risks will be managed.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>2.2 Test Levels</h2>
+    <p>
+      A <strong>test level</strong> is a group of test activities that are organized and managed together, usually
+      aligned with a particular stage of development and sharing similar objectives. The four test levels most
+      commonly discussed are component (unit), integration, system, and acceptance testing. These levels are not
+      strictly tied to a particular lifecycle model; in agile projects, for instance, several levels might be
+      exercised within the same short iteration.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Level</th><th>Typical Objects of Testing</th><th>Typical Objectives</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Component (unit) testing</td>
+          <td>Individual functions, methods, classes, or modules, often tested in isolation using stubs or mocks
+            for dependencies.</td>
+          <td>Find defects early and cheaply, verify functional and non-functional behavior of the unit, build
+            confidence in code quality before integration.</td>
+        </tr>
+        <tr>
+          <td>Integration testing</td>
+          <td>Interfaces and interactions between two or more integrated components, or between integrated systems
+            (sometimes called component integration testing vs. system integration testing).</td>
+          <td>Find defects in interactions such as data passed between modules, communication protocols, or
+            timing/sequencing issues.</td>
+        </tr>
+        <tr>
+          <td>System testing</td>
+          <td>The complete, integrated system or product, exercised end to end, including its interaction with
+            external systems or environments where relevant.</td>
+          <td>Verify that the overall system meets specified functional and non-functional requirements; validate
+            complete, realistic business scenarios.</td>
+        </tr>
+        <tr>
+          <td>Acceptance testing</td>
+          <td>The complete system from the perspective of users, customers, or other authorized stakeholders,
+            commonly in a production-like environment.</td>
+          <td>Build confidence that the system is ready to be accepted and released; validate that it meets user
+            needs, contractual, and regulatory requirements.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Each test level is typically associated with <strong>entry criteria</strong> (conditions that should be true
+      before testing at that level sensibly begins, such as a stable build being available) and
+      <strong>exit criteria</strong> (conditions that indicate testing at that level can be considered complete,
+      such as a defined percentage of planned tests passing or acceptable defect density). Defining these criteria
+      up front helps avoid starting testing too early, when the item under test is not ready, or stopping too soon,
+      before sufficient confidence has been achieved.
+    </p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Entry criteria</em> — the conditions that should be
+      satisfied before a given set of test activities can reasonably start.</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Exit criteria</em> — the conditions that signal a
+      given set of test activities can reasonably be considered finished.</div>
+  </div>
+
+  <div class="card">
+    <h2>2.3 Forms of Acceptance Testing</h2>
+    <p>
+      Acceptance testing can take several forms depending on what question it is meant to answer:
+    </p>
+    <ul>
+      <li><strong>User acceptance testing</strong> focuses on whether the system supports users' day-to-day tasks
+        and workflows in realistic conditions.</li>
+      <li><strong>Operational acceptance testing</strong> checks non-functional, operational aspects such as
+        backup and recovery procedures, installation, upgrade/rollback, and maintainability from an operations
+        team's perspective.</li>
+      <li><strong>Contractual and regulatory acceptance testing</strong> verifies that the system satisfies
+        contractual obligations or legal/regulatory requirements, which is particularly important in regulated
+        industries.</li>
+      <li><strong>Alpha and beta testing</strong> involve representative or prospective users trying out a
+        pre-release version of the software, either at the developing organization's site (alpha) or at customer
+        or user sites (beta), to gather feedback before general release.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>2.4 Test Types</h2>
+    <p>
+      A <strong>test type</strong> describes what a group of test activities is focused on validating, and can be
+      applied at any test level. Four broad test types are usually distinguished:
+    </p>
+    <ul>
+      <li><strong>Functional testing</strong> evaluates what the system does: its features, behaviors, and
+        business rules, typically derived from requirements, user stories, or use cases. It is usually performed
+        using black-box techniques, though not exclusively.</li>
+      <li><strong>Non-functional testing</strong> evaluates how well the system performs its functions, such as
+        its performance/efficiency under load, usability, reliability, security, compatibility, and
+        maintainability. Non-functional requirements are often less visible than functional ones but are just as
+        important to user satisfaction.</li>
+      <li><strong>White-box testing</strong> derives tests based on the internal structure of the component or
+        system, such as code statements, branches, or decision paths, and is especially common at the component
+        testing level.</li>
+      <li><strong>Black-box testing</strong> derives tests from an external view of the item under test, such as
+        specified requirements, specifications, or use cases, without reference to the internal implementation.</li>
+    </ul>
+    <p>
+      A further important category is <strong>change-related testing</strong>, which includes:
+    </p>
+    <ul>
+      <li><strong>Confirmation testing (retesting)</strong> — re-running a test case that previously failed, using
+        the same inputs and conditions, to confirm that a defect has indeed been fixed.</li>
+      <li><strong>Regression testing</strong> — re-running existing tests (not necessarily the one that originally
+        failed) to check that a change, such as a bug fix, new feature, or environment update, has not introduced
+        new defects or caused previously working functionality to break.</li>
+    </ul>
+    <p>
+      Regression testing becomes more important, and often more automated, the more frequently a system changes;
+      this is one reason automated regression suites are so central to agile and continuous-delivery practices,
+      where code changes very frequently.
+    </p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Regression testing</em> — testing of a previously
+      tested item following a modification, to confirm that defects have not been introduced or uncovered in
+      unchanged areas as a result of that change.</div>
+  </div>
+
+  <div class="card">
+    <h2>2.5 Maintenance Testing</h2>
+    <p>
+      Testing does not stop once a system is released; software is typically modified after deployment for several
+      reasons: to fix defects discovered in production (corrective maintenance), to adapt to a changed environment
+      such as a new operating system version (adaptive maintenance), to improve performance or maintainability
+      without changing visible behavior (perfective maintenance), or to prevent future problems (preventive
+      maintenance). Testing performed in response to such modifications, or as part of planned migrations and
+      retirements of a system, is called <strong>maintenance testing</strong>.
+    </p>
+    <p>
+      Because a live system often has existing users, data, and integrations, changes carry risk of unintended
+      side effects. <strong>Impact analysis</strong> is the practice of assessing which parts of a system, its
+      documentation, or its test suite could be affected by a planned change, so that an appropriate scope of
+      regression testing can be planned rather than either retesting everything (wasteful) or retesting too little
+      (risky). Good impact analysis typically draws on traceability information linking requirements, design,
+      code, and tests, as well as input from people familiar with the affected area of the system.
+    </p>
+    <p>
+      Maintenance testing can be triggered by a variety of events: a planned enhancement release, an emergency
+      hotfix, a scheduled migration to new infrastructure, or even the planned decommissioning of a system (where
+      testing might focus on verifying that data has been correctly migrated or archived). In all these cases, the
+      combination of thoughtful impact analysis and well-targeted regression testing helps keep maintenance
+      changes safe without making every small fix prohibitively expensive to verify.
+    </p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Impact analysis</em> — the assessment of the extent
+      to which a planned change to a system might affect other parts of that system, in order to scope appropriate
+      regression testing.</div>
+  </div>
+
+  <div class="card">
+    <h2>Chapter 2 Quiz</h2>
+    <div id="quiz-root"></div>
+  </div>
+</main>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/quiz-engine.js"></script>
+<script src="../assets/data/chapters/ch2.js"></script>
+<script>
+  CtflQuizEngine.renderQuiz(document.getElementById("quiz-root"), window.CTFL_CH2_QUIZ, { kind: "quiz", storageId: "ch2" });
+</script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

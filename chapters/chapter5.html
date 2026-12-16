@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 5: Managing the Test Activities — CTFL Prep</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-active="ch5">
+<main class="container">
+  <h1>Chapter 5: Managing the Test Activities</h1>
+  <p class="quiz-meta">Original study notes covering ISTQB&reg; CTFL v4.0.1 syllabus topics.</p>
+
+  <div class="card">
+    <h2>5.1 Test Planning</h2>
+    <p>Test planning is the activity of defining the objectives of testing and then choosing an approach that
+    gives the best realistic chance of meeting those objectives within the constraints imposed by the project
+    (time, budget, staff, tools, and risk tolerance). The output of this activity is usually captured in a
+    <strong>test plan</strong>: a document (or, in agile contexts, a lighter-weight living artifact such as a
+    wiki page) that communicates to stakeholders what will be tested, how, by whom, with what resources, and
+    on what schedule.</p>
+    <p>A useful test plan typically addresses the following questions, even if the level of formality varies
+    hugely between a highly regulated environment (such as medical-device software) and a small internal
+    agile team:</p>
+    <ul>
+      <li><strong>Scope and objectives</strong> — what features, components, or quality characteristics are in
+      and out of scope for this round of testing, and what does "success" look like?</li>
+      <li><strong>Test basis</strong> — what artifacts (requirements, user stories, designs, risk lists) will
+      test conditions and test cases be derived from?</li>
+      <li><strong>Approach</strong> — which test levels and types will be used, which techniques will be applied
+      to which areas, and how will automation fit in?</li>
+      <li><strong>Entry and exit criteria</strong> — see section 5.1.1 below.</li>
+      <li><strong>Resourcing and scheduling</strong> — who performs which activities, what environments and
+      tools are needed, and when milestones fall.</li>
+      <li><strong>Risks and contingencies</strong> — what could go wrong with the testing effort itself, and
+      what will be done about it?</li>
+    </ul>
+    <p>It is important to distinguish a <em>test plan</em> from a <em>test strategy</em>. A test strategy is a
+    generalized, often organization- or program-level description of the testing approach that is meant to be
+    reused across multiple projects (for example, "all new services must have automated contract tests before
+    they can be deployed to staging"). A <em>test approach</em> is the practical, tailored implementation of
+    that strategy (or of ad hoc decisions, if no formal strategy exists) for one specific project, taking into
+    account that project's actual risks, deadlines, and available skills. In short: strategy is the general
+    policy; approach is how that policy — or a project's own reasoning — gets applied in practice for this
+    particular piece of work.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Test plan</em> — a document describing the scope,
+    approach, resources, and schedule of intended test activities for a specific project or set of activities.</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Test strategy</em> — a high-level, reusable
+    description of the test process, generally applicable beyond a single project.</div>
+  </div>
+
+  <div class="card">
+    <h2>5.1.1 Entry Criteria, Exit Criteria, and the Test Pyramid</h2>
+    <p><strong>Entry criteria</strong> describe the preconditions that should hold before a given test activity
+    can sensibly start. For test execution, typical entry criteria include: the code has been built and
+    deployed to a stable test environment, required test data is available, and the test cases to be run have
+    been reviewed. Starting test execution before entry criteria are met is a common source of wasted effort —
+    testers end up re-running the same basic smoke checks over and over against a broken build instead of
+    making forward progress.</p>
+    <p><strong>Exit criteria</strong> describe the conditions used to decide when to stop testing (for a level,
+    a cycle, or the whole project). Common exit criteria include a target percentage of planned test cases
+    executed and passed, a target level of coverage achieved (for example, of requirements or of code
+    structures), and no remaining defects above an agreed severity or priority threshold. Exit criteria should
+    be defined and agreed during planning — deciding them only after testing is already underway invites bias
+    (it becomes tempting to simply declare "we're done" once the deadline arrives, regardless of actual
+    quality signals).</p>
+    <p>The <strong>test pyramid</strong> is a widely used mental model for allocating automated test effort
+    across levels. It suggests that the bulk of automated checks should sit at the unit level, where tests are
+    fast, cheap to write, and isolate problems precisely; a smaller set of integration-level tests should
+    verify that components work together correctly; and only a thin top layer of slow, brittle, but highly
+    realistic end-to-end/UI tests should exercise the full system. Teams that invert this shape — relying
+    mostly on slow end-to-end tests — often suffer from slow feedback loops and flaky test suites. A related,
+    complementary idea sometimes discussed alongside the pyramid is organizing tests into "quadrants" by
+    purpose — for example, tests that support the team while developing (technology-facing, e.g., unit tests)
+    versus tests that critique the product from a business perspective (business-facing, e.g., acceptance
+    tests) — which helps teams think about test purpose, not only test level.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Entry criteria</em> — the set of conditions that
+    must be satisfied for a test activity to begin productively.</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Exit criteria</em> — the set of conditions that
+    determine when a test activity, level, or project may be considered complete.</div>
+  </div>
+
+  <div class="card">
+    <h2>5.2 Test Estimation and Prioritization</h2>
+    <p><strong>Test estimation</strong> is the practice of forecasting how much effort, time, and resource a
+    testing effort will require. Two broad families of technique are commonly discussed:</p>
+    <ul>
+      <li><strong>Metrics-based (or analogy-based) estimation</strong> uses quantitative data from previous,
+      comparable work — for example, "the last three similar modules each took roughly four hours of testing
+      per function point, so this module of similar size and complexity should take about the same." This
+      approach is only as reliable as the historical data and the similarity between the past and current
+      work.</li>
+      <li><strong>Expert-based estimation</strong> asks people with relevant knowledge or experience (testers,
+      developers, business analysts) to provide an estimate, often using structured group techniques such as
+      Wideband Delphi or planning poker to reduce individual bias and surface disagreements for discussion.
+      Expert judgment is valuable when historical metrics are unavailable or the work is unlike anything done
+      before, but it can be optimistic or inconsistent between individuals if not checked against reality.</li>
+    </ul>
+    <p>In practice, many teams combine both: they start from a metrics-based baseline and adjust it using
+    expert judgment about what is different this time (new technology, an inexperienced team member, unusually
+    high complexity, and so on).</p>
+    <p><strong>Test prioritization</strong> decides the order in which tests (or testing of particular features)
+    should be performed, given that time and resources are always finite. Testing can be sequenced by, among
+    other factors: risk level (test the riskiest areas first — see 5.3 below), requirement priority as set by
+    the business, the order functionality becomes available for testing, or the likely dependency between
+    features. Good prioritization ensures that if the schedule is compressed at the last minute, the testing
+    that has already happened covers what matters most.</p>
+  </div>
+
+  <div class="card">
+    <h2>5.3 Risk-Based Testing</h2>
+    <p>No project has unlimited time to test everything exhaustively (recall the testing principle: exhaustive
+    testing is impossible). <strong>Risk-based testing</strong> is a pragmatic response to that constraint: it
+    uses an assessment of risk to decide what to test, how much to test it, and in what order, so that limited
+    testing effort is spent where it does the most good.</p>
+    <p>A <strong>risk</strong> is simply a potential future negative event or condition. In a testing context it
+    is useful to distinguish two categories:</p>
+    <ul>
+      <li><strong>Product risk</strong> — the possibility that the system under test might fail to satisfy
+      some need or might behave incorrectly in some scenario (for example, "the payment gateway might reject
+      valid cards under high load"). Product risks are what testing directly tries to find evidence about.</li>
+      <li><strong>Project risk</strong> — the possibility that the project itself might fail to meet its
+      objectives, for organizational or managerial reasons (for example, "the test environment may not be
+      ready on time," or "a key team member may leave mid-project"). Project risks are managed through normal
+      project-management techniques (contingency planning, cross-training, schedule buffers), not primarily
+      through writing more test cases.</li>
+    </ul>
+    <p>For product risks, the overall <strong>level of risk</strong> is usually assessed as a combination of two
+    factors, often expressed informally as <em>risk = likelihood &times; impact</em>:</p>
+    <ul>
+      <li><strong>Likelihood</strong> — how probable it is that a particular kind of failure could occur,
+      influenced by factors such as the complexity of the code, the experience of the team that built it, and
+      how much the area has changed recently.</li>
+      <li><strong>Impact</strong> — how severe the consequences would be if that failure occurred in
+      production, influenced by factors such as how many users are affected, financial or safety consequences,
+      and reputational damage.</li>
+    </ul>
+    <p>Risk analysis — typically done collaboratively by testers, developers, business representatives, and
+    other stakeholders — produces a ranked list of risk items. That ranking then drives several test-management
+    decisions: areas of higher risk get <em>more</em> testing effort (more test cases, more combinations
+    explored), <em>deeper</em> techniques (for example, moving from simple equivalence partitioning to more
+    rigorous decision-table or state-based testing for a high-risk area), and are tested <em>earlier</em> and
+    more frequently, so that if serious problems exist, they are found while there is still time to react.
+    Risk levels should also be revisited throughout the project as new information emerges (risk analysis is not
+    a one-time, start-of-project activity).</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Product risk</em> — the possibility that the
+    system under test may contain a defect that leads to an undesirable outcome for a stakeholder.</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Project risk</em> — a risk related to the
+    management and execution of the project itself, rather than to the quality of the product being built.</div>
+  </div>
+
+  <div class="card">
+    <h2>5.4 Test Monitoring and Control</h2>
+    <p><strong>Test monitoring</strong> is the ongoing activity of gathering information about how testing is
+    actually going, so it can be compared against what the test plan predicted. Useful test metrics include:
+    the number (and proportion) of test cases executed, passed, failed, or blocked; coverage achieved against
+    requirements, risks, or code; the number of defects found, broken down by severity or by module; and the
+    trend of defects over time (is the defect-discovery rate still rising, suggesting more work remains, or
+    flattening out, suggesting the product is stabilizing?). This information is typically communicated through
+    <strong>test progress reports</strong>, produced periodically (daily stand-ups, weekly status reports, or an
+    end-of-cycle summary) for stakeholders such as the test manager, project manager, and product owner.</p>
+    <p><strong>Test control</strong> is the set of corrective or guiding actions taken in response to what
+    monitoring reveals. If progress is behind schedule, control actions might include re-prioritizing the
+    remaining tests so the highest-risk ones run first, adding testers or test environments, reducing scope by
+    formal agreement with stakeholders, or adjusting the schedule. If defect rates are unexpectedly high in one
+    module, control actions might include pausing further testing there until a root-cause fix lands, so effort
+    is not wasted re-discovering the same underlying problem repeatedly. Monitoring without a willingness to act
+    on what it shows provides little real value — the two activities work as a loop: observe, decide, adjust,
+    and observe again.</p>
+  </div>
+
+  <div class="card">
+    <h2>5.5 Configuration Management</h2>
+    <p><strong>Configuration management</strong>, in a testing context, is the discipline of identifying,
+    version-controlling, and tracking all the items that testing depends on or produces: the requirements and
+    designs used as a test basis, the application code and builds under test, the test cases and test scripts
+    themselves, test data, and the configuration of the test environment (operating system versions, database
+    versions, installed dependencies, feature-flag settings, and so on).</p>
+    <p>Why does this matter so much for testing specifically? Because a test result is only meaningful if you
+    can say precisely <em>what</em> was tested, <em>with what</em> it was tested, and <em>in what environment</em>.
+    If a tester cannot say exactly which build, environment configuration, and test-data snapshot produced a
+    given pass or fail result, that result cannot be trusted or reproduced — and a defect report based on it
+    may be impossible for developers to act on. Good configuration management also makes it possible to go back
+    and re-run a historical test exactly as it was originally run (useful for audits, regression analysis, or
+    confirming that a regression was truly introduced between two specific versions), and it underpins
+    traceability between a requirement, the test case(s) that verify it, and the specific build in which it was
+    confirmed to work.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Configuration management</em> — the discipline of
+    identifying and controlling versions of all items relevant to testing, so that any test result can be
+    reliably traced to the exact artifacts used to produce it.</div>
+  </div>
+
+  <div class="card">
+    <h2>5.6 Defect Management</h2>
+    <p>When a tester observes a failure, that observation needs to be captured in a <strong>defect report</strong>
+    (sometimes called a bug report or incident report) so that developers, triagers, and project stakeholders
+    can understand, reproduce, prioritize, and ultimately resolve the underlying problem. A well-written defect
+    report typically includes:</p>
+    <ul>
+      <li>A concise <strong>summary/title</strong> describing the problem.</li>
+      <li>The <strong>environment</strong> (software version, build number, OS, browser, device, configuration).</li>
+      <li>Precise, numbered <strong>steps to reproduce</strong> — vague reports ("sometimes it breaks") waste
+      enormous developer time trying to recreate the conditions.</li>
+      <li>The <strong>observed (actual) result</strong> versus the <strong>expected result</strong>, ideally
+      with supporting evidence such as screenshots, logs, or recordings.</li>
+      <li>A <strong>severity</strong> rating and a <strong>priority</strong> rating (see the comparison below).</li>
+      <li>A <strong>status</strong> field reflecting where the defect currently sits in its lifecycle.</li>
+      <li>Links back to the <strong>test case</strong> or <strong>requirement</strong> that revealed the
+      problem, supporting traceability.</li>
+    </ul>
+    <p>Two fields are frequently confused but mean different things:</p>
+    <table>
+      <thead><tr><th>Field</th><th>Question it answers</th><th>Who typically sets it</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Severity</td><td>How serious are the consequences of this defect for the product/business?</td>
+        <td>Often the tester, sometimes refined by a triage group</td>
+        <td>A crash that loses unsaved user data — high severity</td></tr>
+        <tr><td>Priority</td><td>How urgently should this defect be fixed relative to other pending work?</td>
+        <td>Often a product owner/project manager, informed by severity and business context</td>
+        <td>A minor label typo on the homepage right before a major press event — may be set to high priority despite low severity</td></tr>
+      </tbody>
+    </table>
+    <p>Severity and priority often move together (a severe defect is usually also urgent) but can diverge, as
+    the table's example shows: a cosmetically trivial issue can become urgent purely because of timing or
+    visibility, while a technically severe defect in a rarely used feature might be scheduled for a later
+    release.</p>
+    <p>Defects typically move through a <strong>lifecycle</strong> of statuses, which might look like: New
+    (just logged) &rarr; Confirmed/Assigned (triaged and accepted as a real, actionable issue, assigned to a
+    developer) &rarr; Fixed (a code change has been made) &rarr; Retested (a tester verifies the fix in a build
+    that contains it) &rarr; Closed (confirmed resolved) — with a possible <strong>Reopened</strong> branch if
+    retesting shows the original problem still occurs, or a <strong>Rejected/Deferred</strong> branch if the
+    report turns out not to be a real defect, is a duplicate, or is consciously postponed to a future release.
+    Tracking defects through this lifecycle, usually inside a defect- or test-management tool, gives the whole
+    team visibility into what remains open, what has been fixed but not yet verified, and what has been
+    knowingly deferred.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Severity</em> — the degree of impact a defect has
+    on the operation of the product.</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Priority</em> — the level of urgency assigned to
+    fixing a defect, relative to other pending work.</div>
+  </div>
+
+  <div class="card">
+    <h2>Chapter 5 Quiz</h2>
+    <div id="quiz-root"></div>
+  </div>
+</main>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/quiz-engine.js"></script>
+<script src="../assets/data/chapters/ch5.js"></script>
+<script>
+  CtflQuizEngine.renderQuiz(document.getElementById("quiz-root"), window.CTFL_CH5_QUIZ, { kind: "quiz", storageId: "ch5" });
+</script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

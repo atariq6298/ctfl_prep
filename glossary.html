@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossary — CTFL Prep</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-base="./" data-active="glossary">
+<main class="container">
+  <h1>Glossary</h1>
+  <p>Original definitions of key testing terms, searchable and filterable by chapter.</p>
+  <input type="text" id="glossary-search" class="glossary-search" placeholder="Search terms or definitions...">
+  <div id="glossary-filters"></div>
+  <dl id="glossary-list"></dl>
+</main>
+<script src="assets/data/glossary.js"></script>
+<script>
+  (function () {
+    const chapters = [
+      { id: "all", label: "All" },
+      { id: "ch1", label: "ch1" },
+      { id: "ch2", label: "ch2" },
+      { id: "ch3", label: "ch3" },
+      { id: "ch4", label: "ch4" },
+      { id: "ch5", label: "ch5" },
+      { id: "ch6", label: "ch6" },
+    ];
+
+    let activeChapter = "all";
+    let searchText = "";
+
+    const filtersEl = document.getElementById("glossary-filters");
+    const listEl = document.getElementById("glossary-list");
+    const searchEl = document.getElementById("glossary-search");
+
+    chapters.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-secondary glossary-filter-btn";
+      btn.textContent = c.label;
+      btn.dataset.chapter = c.id;
+      if (c.id === activeChapter) btn.classList.add("active");
+      btn.addEventListener("click", () => {
+        activeChapter = c.id;
+        Array.from(filtersEl.querySelectorAll("button")).forEach((b) => {
+          b.classList.toggle("active", b.dataset.chapter === activeChapter);
+        });
+        render();
+      });
+      filtersEl.appendChild(btn);
+    });
+
+    searchEl.addEventListener("input", () => {
+      searchText = searchEl.value.trim().toLowerCase();
+      render();
+    });
+
+    function render() {
+      const data = (window.CTFL_GLOSSARY || []).filter((entry) => {
+        const matchesChapter = activeChapter === "all" || (entry.tags || []).indexOf(activeChapter) !== -1;
+        if (!matchesChapter) return false;
+        if (!searchText) return true;
+        const haystack = (entry.term + " " + entry.definition).toLowerCase();
+        return haystack.indexOf(searchText) !== -1;
+      });
+
+      listEl.innerHTML = "";
+      if (data.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "No matching terms found.";
+        listEl.appendChild(empty);
+        return;
+      }
+
+      data.forEach((entry) => {
+        const wrap = document.createElement("div");
+        wrap.className = "glossary-term";
+
+        const dt = document.createElement("dt");
+        dt.textContent = entry.term;
+
+        const dd = document.createElement("dd");
+        dd.textContent = entry.definition + " ";
+
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "glossary-tag";
+        tagSpan.textContent = "[" + (entry.tags || []).join(", ") + "]";
+
+        dd.appendChild(tagSpan);
+        wrap.appendChild(dt);
+        wrap.appendChild(dd);
+        listEl.appendChild(wrap);
+      });
+    }
+
+    render();
+  })();
+</script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

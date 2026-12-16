@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 4: Test Analysis and Design — CTFL Prep</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-active="ch4">
+<main class="container">
+  <h1>Chapter 4: Test Analysis and Design</h1>
+  <p class="quiz-meta">Original study notes covering ISTQB&reg; CTFL v4.0.1 syllabus topics. This is the largest, most heavily weighted chapter of the exam — take your time with the worked examples below.</p>
+
+  <div class="card">
+    <h2>4.1 The Test Development Process</h2>
+    <p>Turning a test basis (requirements, user stories, risk analysis, code, or simply expert knowledge) into runnable tests is not a single step — it is a short pipeline of activities, each answering a different question:</p>
+    <table>
+      <thead><tr><th>Activity</th><th>Question it answers</th><th>Typical output</th></tr></thead>
+      <tbody>
+        <tr><td>Test analysis</td><td>WHAT should we test?</td><td>Test conditions (testable aspects derived from the test basis)</td></tr>
+        <tr><td>Test design</td><td>HOW should we test it?</td><td>Test cases (and test data) built using test techniques</td></tr>
+        <tr><td>Test implementation</td><td>What order and setup do we need to actually run it?</td><td>Test procedures / scripts, organized test suites, prepared environment &amp; data</td></tr>
+      </tbody>
+    </table>
+    <p>These activities can overlap and iterate — in agile contexts they often happen within the same short cycle — but conceptually they remain distinct: first identify what's testable, then decide how to prove it, then prepare to actually press "run".</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Test condition</em> — a testable aspect of a component or system identified from the test basis as a basis for testing (e.g., "a function", "a boundary", "a transaction type").</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Test case</em> — a set of preconditions, inputs, actions, and expected results, developed to drive execution of a test item toward meeting test objectives, including verifying functional or non-functional behavior.</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Test procedure</em> — a sequence of test cases in execution order, including any actions needed to set up preconditions and any wrap-up activities afterward.</div>
+  </div>
+
+  <div class="card">
+    <h2>4.2 Traceability to the Test Basis</h2>
+    <p>Each test case should ideally trace back through test conditions to the specific part of the test basis that motivated it. For example: "Requirement R-12 (quantity field accepts 1-100)" → test condition "boundary behavior of the quantity field" → test cases "TC-45: quantity=0 rejected", "TC-46: quantity=1 accepted", "TC-47: quantity=100 accepted", "TC-48: quantity=101 rejected".</p>
+    <ul>
+      <li>Traceability supports <strong>impact analysis</strong>: if R-12 changes to "1-200", you can instantly identify which test cases need updating.</li>
+      <li>It supports <strong>coverage reporting</strong>: you can show stakeholders exactly which requirements have (and have not) been tested.</li>
+      <li>It helps auditors and regulators confirm that testing was systematic rather than ad hoc, in regulated domains.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>4.3 Categories of Test Techniques</h2>
+    <p>Test techniques fall into three broad categories, each useful for different goals and often combined on a real project:</p>
+    <ul>
+      <li><strong>Black-box techniques</strong> — derive tests purely from the test basis (requirements, specifications) without looking at the internal structure/code. Good for validating behavior against stated requirements, and usable even by testers with no access to the source code.</li>
+      <li><strong>White-box techniques</strong> — derive tests from the internal structure of the component (code, control flow). Good for ensuring thorough structural coverage and finding dead or under-tested code paths.</li>
+      <li><strong>Experience-based techniques</strong> — rely on the tester's skill, intuition, and experience with similar systems/defects. Good for catching the "unknown unknowns" that formal techniques miss, especially when documentation is thin or time is short.</li>
+    </ul>
+    <p>In practice, a mature test strategy layers all three: black-box techniques to prove the specified behavior, white-box techniques to confirm thorough code coverage, and experience-based techniques to catch what the other two didn't anticipate.</p>
+  </div>
+
+  <div class="card">
+    <h2>4.4 Black-Box: Equivalence Partitioning (EP)</h2>
+    <p>Equivalence partitioning divides an input (or output) domain into partitions where every value is expected to be treated the same way by the system. The key efficiency gain is that we only need to test <em>one</em> representative value per partition, instead of every possible value.</p>
+    <p><strong>Worked example:</strong> A "Quantity" field on an order form accepts whole numbers from <strong>1 to 100 inclusive</strong>. Anything outside that range should be rejected with a validation error.</p>
+    <table>
+      <thead><tr><th>Partition</th><th>Range</th><th>Valid/Invalid</th><th>Representative test value</th></tr></thead>
+      <tbody>
+        <tr><td>P1</td><td>&le; 0</td><td>Invalid</td><td>-5 (or 0)</td></tr>
+        <tr><td>P2</td><td>1 to 100</td><td>Valid</td><td>50</td></tr>
+        <tr><td>P3</td><td>&ge; 101</td><td>Invalid</td><td>250</td></tr>
+      </tbody>
+    </table>
+    <p>Three partitions give us three test cases total (one per partition) instead of testing all 100+ possible values — a huge reduction in effort while still exercising every distinct behavior the field should exhibit.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Equivalence partition</em> — a portion of an input or output domain for which the component's behavior is assumed to be the same, based on the specification.</div>
+  </div>
+
+  <div class="card">
+    <h2>4.5 Black-Box: Boundary Value Analysis (BVA)</h2>
+    <p>Boundary value analysis focuses specifically on the edges of equivalence partitions, since defects (off-by-one errors in particular) cluster around boundaries far more often than in the middle of a partition. BVA is a natural follow-on refinement of EP.</p>
+    <p><strong>Worked example (building on the Quantity field, valid range 1-100):</strong></p>
+    <table>
+      <thead><tr><th>Boundary</th><th>2-value BVA (boundary + nearest neighbor)</th><th>3-value BVA (boundary - 1, boundary, boundary + 1)</th></tr></thead>
+      <tbody>
+        <tr><td>Lower boundary (1)</td><td>0 (invalid), 1 (valid)</td><td>0 (invalid), 1 (valid), 2 (valid)</td></tr>
+        <tr><td>Upper boundary (100)</td><td>100 (valid), 101 (invalid)</td><td>99 (valid), 100 (valid), 101 (invalid)</td></tr>
+      </tbody>
+    </table>
+    <p>2-value BVA needs 4 test values total (0, 1, 100, 101); 3-value BVA needs 6 (0, 1, 2, 99, 100, 101) but gives slightly more confidence that the comparison operator at each boundary (e.g., <code>&gt;=</code> vs <code>&gt;</code>) is implemented correctly, since it tests a value clearly inside the partition as well as the edge itself.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Boundary value</em> — a minimum or maximum value of an ordered equivalence partition, or a value immediately adjacent to it.</div>
+  </div>
+
+  <div class="card">
+    <h2>4.6 Black-Box: Decision Table Testing</h2>
+    <p>Decision tables are ideal when the system's behavior depends on a <strong>combination</strong> of several logical conditions. They systematically document every combination of conditions ("rules") and the action that should result, which helps catch combinations the requirements author never explicitly considered.</p>
+    <p><strong>Worked example:</strong> A loan system applies a processing fee based on two Boolean conditions: C1 = "Applicant is an existing customer?" and C2 = "Loan amount &ge; $10,000?".</p>
+    <table>
+      <thead><tr><th></th><th>Rule 1</th><th>Rule 2</th><th>Rule 3</th><th>Rule 4</th></tr></thead>
+      <tbody>
+        <tr><td><strong>C1: Existing customer?</strong></td><td>Y</td><td>Y</td><td>N</td><td>N</td></tr>
+        <tr><td><strong>C2: Amount &ge; $10,000?</strong></td><td>Y</td><td>N</td><td>Y</td><td>N</td></tr>
+        <tr><td><strong>Action: Fee charged</strong></td><td>Waived</td><td>$10</td><td>$25</td><td>$40</td></tr>
+      </tbody>
+    </table>
+    <p>With 2 Boolean conditions, a full decision table has 2<sup>2</sup> = 4 rules, each producing one test case: (existing, large) → waived fee; (existing, small) → $10; (new, large) → $25; (new, small) → $40. For example, a brand-new applicant requesting $15,000 matches Rule 3 (C1=N, C2=Y) and should be charged the $25 fee. With 3 Boolean conditions a full table would require 2<sup>3</sup> = 8 rules — though rules can sometimes be merged if an action doesn't actually depend on every condition.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Decision table</em> — a table used to show combinations of conditions and their associated actions, used to derive test cases that exercise those combinations.</div>
+  </div>
+
+  <div class="card">
+    <h2>4.7 Black-Box: State Transition Testing</h2>
+    <p>State transition testing models a system as a finite set of states, with transitions between them triggered by events. It's an excellent fit whenever a system's response to an input depends on what has happened before (its current state) — such as order processing, login/session handling, or protocol workflows.</p>
+    <p><strong>Worked example:</strong> An online order can be in state <em>Created</em>, <em>Paid</em>, <em>Shipped</em>, <em>Delivered</em>, or <em>Cancelled</em>.</p>
+    <table>
+      <thead><tr><th>From state</th><th>Event</th><th>To state</th><th>Valid?</th></tr></thead>
+      <tbody>
+        <tr><td>Created</td><td>pay</td><td>Paid</td><td>Valid</td></tr>
+        <tr><td>Created</td><td>cancel</td><td>Cancelled</td><td>Valid</td></tr>
+        <tr><td>Paid</td><td>ship</td><td>Shipped</td><td>Valid</td></tr>
+        <tr><td>Paid</td><td>cancel</td><td>Cancelled</td><td>Valid</td></tr>
+        <tr><td>Shipped</td><td>deliver</td><td>Delivered</td><td>Valid</td></tr>
+        <tr><td>Shipped</td><td>cancel</td><td>(none — rejected)</td><td><strong>Invalid</strong> — should be rejected by the system</td></tr>
+        <tr><td>Delivered</td><td>cancel</td><td>(none — rejected)</td><td><strong>Invalid</strong> — should be rejected by the system</td></tr>
+      </tbody>
+    </table>
+    <p>Good state transition test design includes both: <strong>valid-transition tests</strong> (e.g., a single "0-switch" test like Created→Paid via "pay", or a longer valid path Created→Paid→Shipped→Delivered) and <strong>invalid-transition (negative) tests</strong>, such as confirming that attempting to "cancel" a Shipped order is correctly rejected rather than silently accepted or crashing the system.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>State transition testing</em> — a black-box technique using a finite state machine model, with test cases designed to exercise valid and invalid state transitions.</div>
+  </div>
+
+  <div class="card">
+    <h2>4.8 Black-Box: Use Case Testing</h2>
+    <p>Use case testing derives test cases from use cases — descriptions of how an actor (user or external system) interacts with the system to achieve a goal. A use case typically has a <strong>basic flow</strong> (the "happy path"), plus <strong>alternative flows</strong> (valid variations) and <strong>exception flows</strong> (error handling).</p>
+    <p><strong>Brief example:</strong> Use case "Check out shopping cart" — basic flow: user reviews cart, enters payment details, confirms order, receives confirmation. Alternative flow: user applies a discount code mid-checkout. Exception flow: payment is declined, and the user is returned to the payment step with an error message.</p>
+    <p>Because use cases describe realistic, end-to-end sequences of interaction rather than isolated inputs, use case testing is especially valuable for validating integrated business processes and for uncovering problems that only appear when steps are combined in a particular order.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Use case</em> — a description of a sequence of actions performed by a system that produces an observable result of value to an actor.</div>
+  </div>
+
+  <div class="card">
+    <h2>4.9 White-Box: Statement Testing and Statement Coverage</h2>
+    <p>White-box techniques look inside the code itself. Statement testing designs tests to execute as many executable statements as possible, and statement coverage measures the percentage actually executed.</p>
+    <p><strong>Worked example</strong> — consider this small function with 4 executable statements (the declaration, the two alternative assignments, and the return):</p>
+    <pre>function classify(x) {
+  let result;                      // statement 1
+  if (x &gt; 0) {
+    result = 'positive';           // statement 2
+  } else {
+    result = 'non-positive';       // statement 3
+  }
+  return result;                   // statement 4
+}</pre>
+    <p>If we run only ONE test, <code>classify(5)</code>, the execution path covers statements 1, 2, and 4 — but never statement 3, since x &gt; 0 is true. That's 3 of 4 statements executed:</p>
+    <p style="text-align:center;"><strong>Statement coverage = 3 / 4 = 75%</strong></p>
+    <p>To reach 100% statement coverage we need a second test where the else branch executes, e.g. <code>classify(-3)</code>, which covers statement 3 as well.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Statement coverage</em> — the percentage of executable statements that have been exercised by a test suite.</div>
+  </div>
+
+  <div class="card">
+    <h2>4.10 White-Box: Branch/Decision Testing and Decision Coverage</h2>
+    <p>Decision (branch) testing goes one level further than statement testing: it requires that every possible OUTCOME of every decision (e.g., both the true and false outcome of an if-statement) be exercised at least once, not merely that every statement be reached.</p>
+    <p><strong>Worked example (same <code>classify(x)</code> function):</strong> The single decision <code>if (x &gt; 0)</code> has exactly 2 possible outcomes: true and false.</p>
+    <table>
+      <thead><tr><th>Test</th><th>Outcome of if(x&gt;0)</th><th>Statements executed</th></tr></thead>
+      <tbody>
+        <tr><td>classify(5)</td><td>true</td><td>1, 2, 4</td></tr>
+        <tr><td>classify(-3)</td><td>false</td><td>1, 3, 4</td></tr>
+      </tbody>
+    </table>
+    <p>With only <code>classify(5)</code>, just 1 of the 2 possible decision outcomes has been exercised:</p>
+    <p style="text-align:center;"><strong>Decision coverage = 1 / 2 = 50%</strong></p>
+    <p>Adding <code>classify(-3)</code> exercises the remaining (false) outcome, bringing decision coverage to 2/2 = 100%. Note that in this example, those same two tests also happen to reach 100% statement coverage — but in general, <strong>100% decision coverage guarantees 100% statement coverage, while the reverse is not guaranteed</strong> (e.g., an <code>if</code> with no <code>else</code> branch can reach 100% statement coverage while still never exercising the "false" outcome of the decision).</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Decision coverage</em> — the percentage of decision outcomes that have been exercised by a test suite; a stronger coverage criterion than statement coverage.</div>
+  </div>
+
+  <div class="card">
+    <h2>4.11 Experience-Based: Error Guessing</h2>
+    <p>Error guessing relies on a tester's experience, knowledge of common defect types, and intuition about how systems typically fail, to anticipate problems that formal test-basis-driven techniques might not reveal. It works especially well as a complement to black-box and white-box techniques, filling gaps around edge cases the specification never mentions.</p>
+    <p><strong>Example:</strong> For a file-upload feature, an experienced tester might, without being told to, try: uploading an empty (zero-byte) file, uploading a file with no extension, uploading while offline mid-transfer, double-clicking "submit" to trigger a potential duplicate-request bug, or entering a negative value in a payment-amount field.</p>
+    <p>A structured variant of error guessing uses lists of common defect taxonomies (e.g., typical boundary mistakes, typical concurrency mistakes) to make the guessing more systematic and repeatable across a team.</p>
+  </div>
+
+  <div class="card">
+    <h2>4.12 Experience-Based: Exploratory Testing</h2>
+    <p>Exploratory testing is simultaneous learning, test design, and test execution — the tester is not following a pre-scripted set of steps but instead adapts in real time based on what they observe. It's especially valuable when documentation is sparse, time is limited, or when scripted tests have already been run and the team wants to find what they missed.</p>
+    <p><strong>Session-based testing</strong> adds just enough structure to make exploratory testing manageable at scale:</p>
+    <ul>
+      <li>A <strong>charter</strong> defines the mission/scope for a session, e.g., "Explore the checkout flow, focusing on data validation and error messaging, for 45 minutes."</li>
+      <li>A time-boxed <strong>session</strong> (commonly 60-120 minutes) is spent testing against that charter, with the tester taking notes on what was tested, bugs found, and questions raised.</li>
+      <li>A <strong>debrief</strong> afterward lets the tester report findings back to the team, and may spawn new charters for areas that deserve deeper investigation.</li>
+    </ul>
+    <p>This structure keeps exploratory testing auditable and manageable (you can report "12 sessions covering checkout, payments, and account settings were completed this sprint") while preserving the creative, adaptive benefits of unscripted testing.</p>
+  </div>
+
+  <div class="card">
+    <h2>4.13 Experience-Based: Checklist-Based Testing</h2>
+    <p>Checklist-based testing uses a maintained list of items, concerns, or rules that a tester checks against the test object, without necessarily writing out detailed, fully scripted test cases for each one. Checklists are often built up over time from past defects, usability heuristics, regulatory requirements, or coding/UX standards.</p>
+    <p><strong>Example:</strong> A UI release checklist might include items such as: "password fields are masked", "all form labels are present and correctly associated", "error messages are localized", "tab order follows visual layout", and "destructive actions require confirmation".</p>
+    <p>Checklist-based testing is most valuable for broad, recurring checks that apply across many features or releases, where maintaining a full set of detailed scripted test cases for every item would be too costly relative to the benefit; the checklist format keeps the knowledge reusable and easy to update as new lessons are learned.</p>
+  </div>
+
+  <div class="card">
+    <h2>4.14 Choosing a Technique Category</h2>
+    <table>
+      <thead><tr><th>Goal / situation</th><th>Best-suited category</th></tr></thead>
+      <tbody>
+        <tr><td>Verify behavior exactly matches documented requirements</td><td>Black-box</td></tr>
+        <tr><td>Prove thorough coverage of the code's internal logic/paths</td><td>White-box</td></tr>
+        <tr><td>Find defects not anticipated by any written specification</td><td>Experience-based</td></tr>
+        <tr><td>Little to no documentation exists, time is very limited</td><td>Experience-based (exploratory)</td></tr>
+        <tr><td>Safety-critical or highly regulated logic with complex combinations of rules</td><td>Black-box (decision tables) plus white-box (decision coverage)</td></tr>
+      </tbody>
+    </table>
+    <p>In practice, no single category is "best" — the strongest test strategies deliberately combine black-box techniques (to prove the specified behavior is correct), white-box techniques (to confirm the implementation itself has been thoroughly exercised), and experience-based techniques (to catch what the other two approaches structurally cannot see).</p>
+  </div>
+
+  <div class="card">
+    <h2>Chapter 4 Quiz</h2>
+    <div id="quiz-root"></div>
+  </div>
+</main>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/quiz-engine.js"></script>
+<script src="../assets/data/chapters/ch4.js"></script>
+<script>
+  CtflQuizEngine.renderQuiz(document.getElementById("quiz-root"), window.CTFL_CH4_QUIZ, { kind: "quiz", storageId: "ch4" });
+</script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>

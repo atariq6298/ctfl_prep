@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resources & Cheat-Sheets — CTFL Prep</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-base="./" data-active="resources">
+<main class="container">
+  <h1>Resources &amp; Cheat-Sheets</h1>
+  <p>Exam-day facts and quick-reference technique cheat-sheets, so you never need to leave this
+     app to look something up.</p>
+
+  <div class="card">
+    <h2>Exam format at a glance</h2>
+    <table>
+      <tbody>
+        <tr><td data-label="Item"><strong>Questions</strong></td><td data-label="Value">40 multiple-choice questions</td></tr>
+        <tr><td data-label="Item"><strong>Duration</strong></td><td data-label="Value">60 minutes (standard); candidates testing in a non-native/non-instruction language are typically granted 25% extra time (~75 min) — always confirm the exact rule with your exam provider</td></tr>
+        <tr><td data-label="Item"><strong>Pass mark</strong></td><td data-label="Value">65% (26 / 40 correct)</td></tr>
+        <tr><td data-label="Item"><strong>Question weighting</strong></td><td data-label="Value">Roughly proportional to each chapter's K-level depth — Chapter 4 (Test Analysis &amp; Design) and Chapter 5 (Managing the Test Activities) carry the most questions</td></tr>
+        <tr><td data-label="Item"><strong>Format</strong></td><td data-label="Value">Closed book, no reference material, usually proctored (in person or online)</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Always double-check current exam rules and timing with your official exam
+      provider</strong> (e.g. your national ISTQB member board or exam body) before exam day, as
+      administrative details can change.</p>
+  </div>
+
+  <div class="card">
+    <h2>Exam-day tips</h2>
+    <ul>
+      <li>Read every question fully before looking at the choices — CTFL questions often hinge on one qualifying word ("always", "best", "first").</li>
+      <li>Flag uncertain questions and move on; come back after finishing the rest so one hard question doesn't eat your time budget.</li>
+      <li>For technique-application questions (EP/BVA/decision tables/coverage), re-derive the answer from the scenario rather than guessing from memory.</li>
+      <li>Watch for double negatives and "NOT" / "EXCEPT" in question wording.</li>
+      <li>Manage your time: at ~1.5 minutes/question average, if you're well behind pace by question 20, start moving faster on the easy ones.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Cheat-sheet: Equivalence Partitioning (EP) &amp; Boundary Value Analysis (BVA)</h2>
+    <p><strong>Equivalence Partitioning:</strong> split input (or output) data into partitions where
+       every value in a partition should be treated the same way by the system. Pick one
+       representative value per partition instead of testing every possible value. Always
+       identify both valid and invalid partitions.</p>
+    <p><strong>Boundary Value Analysis:</strong> defects cluster at the edges of partitions, so
+       test the values right at and right next to each boundary.</p>
+    <table>
+      <thead><tr><th>Range</th><th>Invalid (low)</th><th>Valid</th><th>Invalid (high)</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Range">Age 18&ndash;65</td><td data-label="Invalid (low)">17</td><td data-label="Valid">18, 40, 65</td><td data-label="Invalid (high)">66</td></tr>
+      </tbody>
+    </table>
+    <p>2-value BVA tests the boundary itself and the value just outside it (e.g. 17 &amp; 18, 65 &amp;
+       66). 3-value BVA additionally tests the value just inside the boundary (e.g. 18, 19 and 64,
+       65) for extra rigor.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cheat-sheet: Decision Table Testing</h2>
+    <p>Use when the system's behavior depends on a <em>combination</em> of conditions. List every
+       condition as a row, every combination as a column ("rule"), and the resulting action(s) in
+       the bottom rows. One test case is derived per rule (column). Collapsing table variants can
+       combine rules where an action doesn't depend on a particular condition.</p>
+    <table>
+      <thead><tr><th>Condition</th><th>Rule 1</th><th>Rule 2</th><th>Rule 3</th><th>Rule 4</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Condition">Has valid coupon?</td><td data-label="Rule 1">Y</td><td data-label="Rule 2">Y</td><td data-label="Rule 3">N</td><td data-label="Rule 4">N</td></tr>
+        <tr><td data-label="Condition">Order &ge; $50?</td><td data-label="Rule 1">Y</td><td data-label="Rule 2">N</td><td data-label="Rule 3">Y</td><td data-label="Rule 4">N</td></tr>
+        <tr><td data-label="Condition">Action: Apply discount</td><td data-label="Rule 1">Yes</td><td data-label="Rule 2">No</td><td data-label="Rule 3">No</td><td data-label="Rule 4">No</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Cheat-sheet: State Transition Testing</h2>
+    <p>Use when the system can be in a finite number of states and moves between them via events.
+       Model states, valid transitions (event causes state A &rarr; state B), and invalid
+       transitions (an event that should be rejected in a given state). Good test coverage
+       includes: every state at least once, every valid transition at least once, and at least
+       one invalid transition per state ("0-switch" coverage at minimum).</p>
+    <table>
+      <thead><tr><th>Current state</th><th>Event</th><th>Next state</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Current state">Logged out</td><td data-label="Event">Enter correct password</td><td data-label="Next state">Logged in</td></tr>
+        <tr><td data-label="Current state">Logged in</td><td data-label="Event">Click logout</td><td data-label="Next state">Logged out</td></tr>
+        <tr><td data-label="Current state">Logged out</td><td data-label="Event">Enter wrong password 3&times;</td><td data-label="Next state">Locked</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Cheat-sheet: Statement &amp; Decision (Branch) Coverage</h2>
+    <p><strong>Statement coverage</strong> = (number of statements executed) / (total statements)
+       &times; 100%. <strong>Decision coverage</strong> = (number of decision outcomes exercised, i.e.
+       both TRUE and FALSE of each decision) / (total decision outcomes) &times; 100%. 100% decision
+       coverage always implies 100% statement coverage, but not vice-versa.</p>
+    <pre>if (x > 0) {       // decision: needs a TRUE and a FALSE test to reach 100% decision coverage
+  print("positive");
+}
+print("done");</pre>
+    <p>One test with x = 5 gives 100% statement coverage here (every line executes) but only 50%
+       decision coverage (only the TRUE branch was taken). A second test with x = -1 exercises the
+       FALSE branch and brings decision coverage to 100%.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cheat-sheet: Review Process &amp; Types</h2>
+    <table>
+      <thead><tr><th>Review type</th><th>Formality</th><th>Key characteristic</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Review type">Informal review</td><td data-label="Formality">Lowest</td><td data-label="Key characteristic">No defined process; e.g. a quick pair review or buddy check</td></tr>
+        <tr><td data-label="Review type">Walkthrough</td><td data-label="Formality">Low-medium</td><td data-label="Key characteristic">Author-led session, open discussion/scenario-driven</td></tr>
+        <tr><td data-label="Review type">Technical review</td><td data-label="Formality">Medium-high</td><td data-label="Key characteristic">Documented, led by trained moderator, may require preparation</td></tr>
+        <tr><td data-label="Review type">Inspection</td><td data-label="Formality">Highest</td><td data-label="Key characteristic">Formal roles, entry/exit criteria, metrics collected, defined rules/checklists</td></tr>
+      </tbody>
+    </table>
+    <p>Typical phases of a formal review: planning &rarr; kick-off &rarr; individual preparation
+       &rarr; review meeting &rarr; rework &rarr; follow-up.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cheat-sheet: Risk-Based Testing</h2>
+    <p><strong>Risk level = Likelihood &times; Impact.</strong> Product risks (risks in the
+       software itself) drive <em>what</em> and <em>how much/deeply</em> you test — higher-risk
+       areas get tested earlier, more thoroughly, and more often. Project risks (e.g. schedule
+       slippage, staffing, tooling) are managed like any other project risk and can also affect the
+       test approach.</p>
+  </div>
+
+  <div class="card">
+    <h2>Cheat-sheet: Severity vs Priority</h2>
+    <table>
+      <thead><tr><th></th><th>Severity</th><th>Priority</th></tr></thead>
+      <tbody>
+        <tr><td data-label="">Definition</td><td data-label="Severity">How serious the defect's impact is on the system/business</td><td data-label="Priority">How urgently it should be fixed relative to other work</td></tr>
+        <tr><td data-label="">Set by</td><td data-label="Severity">Usually the tester, based on impact</td><td data-label="Priority">Usually product/project management, based on business urgency</td></tr>
+        <tr><td data-label="">Example</td><td data-label="Severity">Cosmetic typo on a rarely-seen page = low severity</td><td data-label="Priority">...but if it's on the CEO's demo page tomorrow, it may get high priority anyway</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>How to use this app effectively</h2>
+    <ol>
+      <li>Follow the <a href="study-plan.html">30-Day Plan</a> day by day — check off each day as you finish it.</li>
+      <li>Read each chapter's notes, then take its quiz; aim for 80%+ before moving on.</li>
+      <li>Use <a href="glossary.html">Glossary</a> and <a href="flashcards.html">Flashcards</a> for quick recall drills, especially during review days.</li>
+      <li>Take the 3 mock exams at the scheduled checkpoints (and again near the end) to track your readiness against the real 65% pass mark.</li>
+    </ol>
+  </div>
+</main>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

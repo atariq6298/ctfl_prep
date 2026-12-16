@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 3: Static Testing — CTFL Prep</title>
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-base="../" data-active="ch3">
+<main class="container">
+  <h1>Chapter 3: Static Testing</h1>
+  <p class="quiz-meta">Original study notes covering ISTQB&reg; CTFL v4.0.1 syllabus topics.</p>
+
+  <div class="card">
+    <h2>3.1 Static Testing Basics</h2>
+    <p>Static testing is the practice of evaluating a work product — a requirements document, a design model, user stories, or source code — by examining it directly, without ever running it. This stands in contrast to <strong>dynamic testing</strong>, where we execute the software and observe its behavior. Because static testing doesn't require executable code, it can start as soon as the first draft of a document exists, which is usually much earlier in the project than dynamic test execution is possible.</p>
+    <p>The two main forms of static testing covered in this chapter are <strong>reviews</strong> (a largely manual activity where people read and discuss a work product) and <strong>static analysis</strong> (an automated activity where tools examine code or models against a set of rules). Both aim to find defects as early as possible, when they are cheap to fix, and both can be applied to almost any kind of work product — not just code.</p>
+    <ul>
+      <li>Static testing can examine requirements, user stories, architecture diagrams, test cases, configuration files, and source code.</li>
+      <li>It finds different kinds of defects than dynamic testing: ambiguities, inconsistencies, missing requirements, poor structure, non-compliance with standards, and security vulnerabilities in code patterns.</li>
+      <li>It supports "shift-left" thinking: finding and fixing problems before they are built into running code, which reduces the cost of fixing them later.</li>
+    </ul>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Static testing</em> — testing a work product without executing it, by examination or automated analysis.</div>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Dynamic testing</em> — testing that involves executing the software under test with specific inputs and observing its outputs/behavior.</div>
+  </div>
+
+  <div class="card">
+    <h2>3.2 Why Static Testing Pays Off</h2>
+    <p>Many stakeholders find it easier to measure dynamic testing (count of passed/failed test cases) than static testing, yet static testing is often responsible for a large share of the total defects found on a project, especially defects originating in requirements and design — the stages where a defect is cheapest to fix and most expensive to leave undetected.</p>
+    <ul>
+      <li><strong>Earlier feedback:</strong> Reviews of a requirements document can catch a missing business rule before a single line of code is written.</li>
+      <li><strong>Cheaper fixes:</strong> The further a defect travels (requirements → design → code → test → production) without being caught, the more it costs to repair, because more downstream work may depend on the flawed artifact.</li>
+      <li><strong>Improved communication:</strong> Review meetings and walkthroughs often surface misunderstandings between business analysts, developers, and testers that no single document would reveal.</li>
+      <li><strong>Better test basis:</strong> A requirements document that has been statically reviewed is a more reliable foundation for designing dynamic test cases later.</li>
+    </ul>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Test basis</em> — the body of knowledge (documents, models, code, or expertise) used as the foundation for designing and deriving test conditions and test cases.</div>
+  </div>
+
+  <div class="card">
+    <h2>3.3 Static Analysis</h2>
+    <p>Static analysis is performed by tools that parse source code, models, or configuration and check them against a set of rules — without executing anything. Typical static analysis tools include compilers (which flag syntax errors and some semantic issues), linters (which flag style violations and suspicious patterns), and dedicated static analyzers that compute metrics like cyclomatic complexity or detect security-sensitive patterns.</p>
+    <p>Static analysis is especially good at finding issues that are tedious or impossible for a human reviewer to reliably spot by eye across a large codebase, and issues that dynamic testing may never trigger because the exact faulty path or condition is rarely executed.</p>
+    <table>
+      <thead><tr><th>Defect class static analysis can catch</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Unreachable / dead code</td><td>A branch of an if/else that can never execute</td></tr>
+        <tr><td>Unused variables or parameters</td><td>A variable assigned but never read</td></tr>
+        <tr><td>Undefined or uninitialized variable use</td><td>Reading a variable before it has been assigned a value</td></tr>
+        <tr><td>Boundary violations and suspicious comparisons</td><td>Using <code>=</code> instead of <code>==</code> inside a condition</td></tr>
+        <tr><td>Non-compliance with a coding standard</td><td>Inconsistent naming conventions, missing braces</td></tr>
+        <tr><td>Excessive complexity</td><td>A function with a very high cyclomatic complexity, hinting at a maintainability or testability risk</td></tr>
+        <tr><td>Security-sensitive patterns</td><td>String concatenation used to build a SQL query (risk of injection)</td></tr>
+      </tbody>
+    </table>
+    <p>Static analysis cannot confirm that the software behaves correctly for a user, nor can it measure actual runtime performance, usability, or the correctness of a business calculation relative to what stakeholders actually need — those require dynamic testing and, often, human judgment.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Static analysis</em> — analysis of software artifacts (e.g., requirements, code) carried out without execution, typically by automated tooling.</div>
+  </div>
+
+  <div class="card">
+    <h2>3.4 The Formal Review Process</h2>
+    <p>While reviews can be as casual as a quick read-over, the syllabus describes a structured process so that more formal reviews (used for higher-risk work products) are repeatable, measurable, and produce reliable outcomes. The process has six phases:</p>
+    <table>
+      <thead><tr><th>#</th><th>Phase</th><th>What happens</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Planning</td><td>The moderator (or author) defines the scope, selects reviewers, sets entry/exit criteria, estimates effort, and schedules the review.</td></tr>
+        <tr><td>2</td><td>Kick-off</td><td>Participants are given the work product and supporting material (requirements, checklists, standards); goals and process are explained so everyone has a shared understanding.</td></tr>
+        <tr><td>3</td><td>Individual review (preparation)</td><td>Each reviewer studies the work product alone, noting potential defects, questions, and comments, ideally using a checklist relevant to the work product type.</td></tr>
+        <tr><td>4</td><td>Review meeting</td><td>Participants discuss or log the issues found; for each item they decide whether it is a genuine defect, and the scribe records the outcome. A decision may also be made about the work product's disposition (e.g., accept, accept with changes, re-review).</td></tr>
+        <tr><td>5</td><td>Rework</td><td>The author fixes the confirmed defects (and may raise further questions for unclear issues).</td></tr>
+        <tr><td>6</td><td>Follow-up</td><td>The moderator checks that defects have been adequately addressed, and metrics (e.g., defects found per page, review effort) may be collected to improve the process over time.</td></tr>
+      </tbody>
+    </table>
+    <p>Not every review uses all six phases with equal rigor — an informal review might skip straight from "someone wrote it" to "a colleague commented on it" — but understanding the full process helps a team decide what level of formality a given work product deserves.</p>
+  </div>
+
+  <div class="card">
+    <h2>3.5 Roles and Responsibilities in a Review</h2>
+    <p>A formal review assigns distinct roles to the people involved, each with a specific focus, so that the review runs smoothly and nothing falls through the cracks:</p>
+    <ul>
+      <li><strong>Author</strong> — created the work product being reviewed; answers questions during the meeting and performs rework afterward.</li>
+      <li><strong>Moderator / facilitator</strong> — leads the review process and the meeting itself, manages the schedule and any interpersonal conflict, and ensures the process (and entry/exit criteria) is respected. The moderator does not need deep subject-matter expertise in the work product's content.</li>
+      <li><strong>Reviewer</strong> (sometimes called an inspector or checker) — examines the work product from their own perspective (e.g., as a tester, a security specialist, or a user representative) and raises potential issues.</li>
+      <li><strong>Scribe (recorder)</strong> — logs every issue, question, and decision raised during the meeting so that nothing is lost; this frees the other participants to focus on discussion.</li>
+      <li><strong>Manager</strong> — decides whether and how reviews are used, allocates time and resources, and evaluates whether review objectives were met; managers typically do not attend a review meeting about their own staff's work, to keep the atmosphere non-threatening.</li>
+    </ul>
+    <p>In smaller or informal reviews, one person may combine roles (for example, the moderator might also act as scribe), but keeping the responsibilities conceptually separate helps even a one-person "self-review" stay disciplined.</p>
+    <div class="chapter-term"><strong>Key term:</strong> <em>Moderator</em> — the person responsible for the effective running of a review, including planning, running the meeting, and follow-up, without necessarily being a domain expert.</div>
+  </div>
+
+  <div class="card">
+    <h2>3.6 Review Types Across the Formality Spectrum</h2>
+    <p>Reviews range from very casual to extremely rigorous. The right level of formality depends on the risk, regulatory requirements, and criticality of the work product being reviewed.</p>
+    <table>
+      <thead><tr><th>Review type</th><th>Formality</th><th>Typical characteristics</th></tr></thead>
+      <tbody>
+        <tr><td>Informal review</td><td>Lowest</td><td>No defined process, no required documentation; e.g., a colleague glancing over your pull request with a quick comment. Low cost, but inconsistent and easy to skip.</td></tr>
+        <tr><td>Walkthrough</td><td>Low–medium</td><td>Author leads the session and explains the work product to an audience; often used to build shared understanding, gather feedback, or educate stakeholders. Can vary a lot in formality depending on how it is run.</td></tr>
+        <tr><td>Technical review</td><td>Medium–high</td><td>A group of technical peers (often without the author leading) evaluates the work product against technical specifications/standards, usually led by a trained moderator; documented, but typically less rigorous than an inspection.</td></tr>
+        <tr><td>Inspection</td><td>Highest</td><td>The most formal type: trained moderator, defined roles, entry/exit criteria, use of checklists, formal defect logging, and metrics collection used to improve the process. Designed to maximize defect detection with minimal author bias.</td></tr>
+      </tbody>
+    </table>
+    <p>As formality increases, so does the rigor of the process (and typically the cost), but also the reliability of the outcome and the amount of useful process-improvement data collected.</p>
+  </div>
+
+  <div class="card">
+    <h2>3.7 Success Factors for Reviews</h2>
+    <p>Reviews can fail to deliver value if run poorly — for example, becoming a forum for criticizing the author personally rather than the work product. Key success factors include:</p>
+    <ul>
+      <li>Each review has a clear objective and reviews the right work product against the right test basis/standard.</li>
+      <li>The right people are involved, with the right mix of perspectives and expertise, and participants prepare properly beforehand.</li>
+      <li>Review techniques (e.g., checklists, perspective-based reading) suit the type of work product and defects being targeted.</li>
+      <li>Defects found are welcomed objectively; reviews focus on the product, not the author ("find defects, don't blame people").</li>
+      <li>The atmosphere is one of trust; people are not afraid to raise issues, and management does not use review results to judge individual performance.</li>
+      <li>Issues are recorded so they can be tracked to resolution, and metrics are used to continuously improve the review process itself.</li>
+      <li>Management visibly supports a good review culture, for example by allocating adequate time for reviews in the schedule.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Chapter 3 Quiz</h2>
+    <div id="quiz-root"></div>
+  </div>
+</main>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/quiz-engine.js"></script>
+<script src="../assets/data/chapters/ch3.js"></script>
+<script>
+  CtflQuizEngine.renderQuiz(document.getElementById("quiz-root"), window.CTFL_CH3_QUIZ, { kind: "quiz", storageId: "ch3" });
+</script>
+<script src="../assets/js/nav.js"></script>
+</body>
+</html>
